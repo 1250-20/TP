@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Everything 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff0844, #ffb199);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(18px);
+    padding: 45px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    animation: bounceIn 1s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+p {
+    opacity: 0.9;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+button {
+    padding: 16px 40px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yes {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    box-shadow: 0 12px 30px rgba(255,65,108,0.7);
+}
+
+#yes:hover {
+    transform: scale(1.2);
+}
+
+#no {
+    background: white;
+    color: #ff2d55;
+    position: absolute;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    font-size: 18px;
+    animation: float 4s linear forwards;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120px); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    font-size: 30px;
+    animation: boom 1s ease forwards;
+}
+
+@keyframes boom {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(3); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1> Meeooww Will You Be Soulmate? 💘</h1>
+    <p>You already know the correct answer 😏</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClick()">Yes 😍</button>
+        <button id="no">No 🙃</button>
+    </div>
+</div>
+
+<script>
+/* Cursor hearts */
+document.addEventListener("mousemove", e => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = e.pageX + "px";
+    heart.style.top = e.pageY + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+});
+
+/* Savage No button */
+const noBtn = document.getElementById("no");
+const taunts = ["Nope 😜", "Missed me 😏", "Try again 😂", "Almost 😈", "Never 😝"];
+
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.innerText = taunts[Math.floor(Math.random() * taunts.length)];
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* YES celebration */
+function yesClick() {
+    document.body.innerHTML = `
+        <div style="text-align:center;">
+            <h1 style="font-size:3.5rem;">YAYYY!! 💖🥰</h1>
+            <p style="font-size:1.6rem;">Best decision ever </br> I Love You Soo Much Laal 😘 </p>
+        </div>
+    `;
+
+    for (let i = 0; i < 25; i++) {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.innerHTML = "💥";
+        fw.style.left = Math.random() * 100 + "vw";
+        fw.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
